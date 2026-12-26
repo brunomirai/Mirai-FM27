@@ -22,6 +22,16 @@ Muda a imagem da partida 3D: filtros de cor, nitidez, resolução e gramados, em
 
 Changes how the 3D match looks: colour filters, sharpness, resolution and pitches, in an in-game menu (F7).
 
+### Novo na 0.8.1 / New in 0.8.1
+
+**Salva os gráficos por estádio:** cada estádio pode ter seus próprios filtros e gramado, que voltam sozinhos quando você joga nele.
+
+**Saves graphics by stadium:** each stadium can have its own filters and pitch, which come back by themselves when you play there.
+
+**Agora também em inglês:** o botão PT/EN troca a língua do menu dentro do jogo.
+
+**Now also in English:** the PT/EN button switches the menu language in the game.
+
 ## Requisitos / Requirements
 
 Football Manager 27 (Windows) + BepInEx 6 (IL2CPP, Windows x64)
