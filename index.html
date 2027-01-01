@@ -97,6 +97,7 @@ video{width:100%;aspect-ratio:16/9;border-radius:16px;background:#000;border:1px
 .uso li{counter-increment:n;display:grid;grid-template-columns:44px 1fr;gap:2px 16px}
 .uso li::before{content:counter(n);grid-row:span 2;width:44px;height:44px;border-radius:10px;background:#123b78;font:700 24px/44px var(--tit);text-align:center}
 .uso b{font-size:19px}.uso li span{color:var(--suave)}
+.nota{margin:28px 0 0;padding:16px 18px;background:var(--painel);border:1px solid var(--linha);border-radius:14px}.nota b{display:block;margin-bottom:4px}
 .uso img{border-radius:14px;border:1px solid var(--linha)}
 
 .final{background:var(--painel);border-block:1px solid var(--linha)}
@@ -154,6 +155,7 @@ footer p{margin:0;max-width:60em}
       <li><b data-t="p2"></b><span data-t="p2b"></span></li>
       <li><b data-t="p3"></b><span data-t="p3b"></span></li>
     </ol>
+    <p class="nota"><b data-t="ng"></b><span data-t="ngb"></span></p>
   </div>
   <img id="tela" alt="" width="1600" height="900" loading="lazy">
 </section>
@@ -184,6 +186,7 @@ const TXT = {
     p1: 'Escolha a comemoração', p1b: 'Veja cada uma em 3D antes de usar.',
     p2: 'Ache o jogador', p2b: 'Procure pelo nome ou pelo ID do FM.',
     p3: 'Ponha até três por jogador', p3b: 'No 1º gol sai a primeira, no 2º a segunda e no 3º a terceira.',
+    ng: 'E os newgens?', ngb: 'Também podem ter comemoração. Como eles nascem no seu save, não aparecem na busca por nome: digite o ID do jogador no FM. A lista vale para todos os seus saves, então remova os newgens ao começar um save novo.',
     tela: 'Tela do programa com a galeria, a prévia em 3D e a escolha do jogador',
     fim: 'Ponha no seu FM27', cred: 'Créditos',
     c1: 'Parte das animações tem como base o PES, da Konami.', c2: 'Rosto do Memphis Depay: Ninja Facemaker.', c3: 'Uniforme do Vasco na prévia: FM Kits e Fissurado por PES.', c4: 'O mod funciona com o BepInEx.',
@@ -198,6 +201,7 @@ const TXT = {
     p1: 'Pick a celebration', p1b: 'See each one in 3D before you use it.',
     p2: 'Find the player', p2b: 'Search by name or FM ID.',
     p3: 'Set up to three per player', p3b: 'The 1st goal plays the first, the 2nd plays the second, the 3rd plays the third.',
+    ng: 'What about newgens?', ngb: 'They can have celebrations too. Newgens are created in your save, so searching by name does not find them: type the player\'s FM ID instead. The list applies to all your saves, so remove newgens when you start a new one.',
     tela: 'The program, with the gallery, the 3D preview and the player selection',
     fim: 'Add it to your FM27', cred: 'Credits',
     c1: 'Some animations are based on PES, by Konami.', c2: 'Memphis Depay face: Ninja Facemaker.', c3: 'Vasco kit in the preview: FM Kits and Fissurado por PES.', c4: 'The mod runs on BepInEx.',
