@@ -18,6 +18,7 @@ const PERFIL_X = "ManagerMirai";   // seu @ no X, sem o @.  Exemplo: "meuperfil"
 const ARQUIVO  = "https://github.com/brunomirai/Mirai-FM27/releases/download/comemoracoes-4.12/MiraiComemoracoes_v4.12.zip";   // link do arquivo do mod.  Exemplo: "https://site.com/MiraiComemoracoes.zip"
 const APOIO    = "https://ko-fi.com/miraimodsfm";   // link da sua página de doação.  Exemplo: "https://ko-fi.com/meuperfil".  Vazio = o botão não aparece
 const PIX      = "08fd33a2-5ff1-407c-b91c-33cd6205b3e9";   // sua chave Pix (use a chave ALEATÓRIA, nunca CPF ou telefone).  Só aparece em português.  Vazio = não aparece
+const SO_SEGUINDO = true;   // true = o Baixar so abre depois do clique em Seguir no X.  false = sempre aberto
 // =========================================
 </script>
 
@@ -59,6 +60,8 @@ h1 em{font-style:normal;color:var(--ciano)}
 .baixar{background:#0d2145f2;border:1px solid #3a64a5;color:#fff;font:700 21px/1.2 var(--tit);padding:16px 24px}
 .baixar:hover{background:#17376d}
 .baixar svg,.apoiar svg{width:22px;height:22px;flex:none}
+.acoes .livre{margin:0;font-size:16px;text-align:center;max-width:none}
+.acoes .livre:empty{display:none}
 .apoios{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 8px;align-self:center;background:#0a1a36e6;border-radius:12px}
 .pix{background:#0a1a36f5;border:1px solid #3a64a5;border-radius:14px;padding:16px;text-shadow:none}
 .pix[hidden]{display:none}
@@ -170,7 +173,7 @@ const TXT = {
     pagina: 'Miraí Comemorações: mod de comemorações para o FM27',
     titulo: '<em>O primeiro</em> mod de comemorações de jogadores da história do FM',
     sub: 'São 46 comemorações para o Football Manager 27. Você escolhe o jogador, e ele comemora do jeito dele quando faz o gol.',
-    seguir: 'Seguir no X', seguir2: 'para receber as próximas comemorações', baixar: 'Baixar', apoiar: PIX.trim() ? 'Doar pelo Ko-fi' : 'Apoiar o projeto com uma doação', pix: 'Doar com Pix', chave: 'Chave Pix', copiar: 'Copiar', copiado: 'Chave copiada. Agora cole no app do seu banco.', manual: 'Não deu para copiar sozinho. Selecione a chave e copie.',
+    seguir: 'Seguir no X', seguir2: SO_SEGUINDO ? 'para liberar o download e ver as próximas comemorações' : 'para receber as próximas comemorações', baixar: 'Baixar', trava: 'Siga no X para liberar o download', livre: 'Download liberado. Obrigado por seguir!', apoiar: PIX.trim() ? 'Doar pelo Ko-fi' : 'Apoiar o projeto com uma doação', pix: 'Doar com Pix', chave: 'Chave Pix', copiar: 'Copiar', copiado: 'Chave copiada. Agora cole no app do seu banco.', manual: 'Não deu para copiar sozinho. Selecione a chave e copie.',
     video: 'Veja no jogo', galeria: 'As 46 comemorações', uso: 'Como usar',
     p1: 'Escolha a comemoração', p1b: 'Veja cada uma em 3D antes de usar.',
     p2: 'Ache o jogador', p2b: 'Procure pelo nome ou pelo ID do FM.',
@@ -184,7 +187,7 @@ const TXT = {
     pagina: 'Miraí Celebrations: player celebrations mod for FM27',
     titulo: '<em>The first</em> player celebrations mod in FM history',
     sub: '46 celebrations for Football Manager 27. Pick a player, and they celebrate in their own style when they score.',
-    seguir: 'Follow on X', seguir2: 'to get the next celebrations', baixar: 'Download', apoiar: 'Support the project with a donation',
+    seguir: 'Follow on X', seguir2: SO_SEGUINDO ? 'to unlock the download and see the next celebrations' : 'to get the next celebrations', baixar: 'Download', trava: 'Follow on X to unlock the download', livre: 'Download unlocked. Thanks for following!', apoiar: 'Support the project with a donation',
     video: 'See it in the game', galeria: 'All 46 celebrations', uso: 'How to use it',
     p1: 'Pick a celebration', p1b: 'See each one in 3D before you use it.',
     p2: 'Find the player', p2b: 'Search by name or FM ID.',
@@ -199,6 +202,7 @@ const FOTOS = [["p163_bellingham", "Bellingham"],["p164_palmer_frio", "Cole Palm
 const coracao = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 21s-8-5.2-10-10C.6 7.200 2.800 4 6.300 4 8.700 4 10.800 5.300 12 7.300 13.200 5.300 15.300 4 17.700 4c3.500 0 5.700 3.200 4.300 7-2 4.800-10 10-10 10z"/></svg>';
 const $$ = s => document.querySelectorAll(s);
 const perfil = PERFIL_X.trim().replace(/^@/, ''), arquivo = ARQUIVO.trim(), apoio = APOIO.trim(), pix = PIX.trim();
+let liberado = !SO_SEGUINDO || !perfil; try { liberado = liberado || localStorage.seguiu === "1"; } catch (e) {}
 
 document.getElementById('galeria').innerHTML = FOTOS.map(([f, n]) => `<li><img src="img/fotos/${f}.webp" alt="" width="320" height="400" loading="lazy"><span>${n}</span></li>`).join('');
 
@@ -210,9 +214,14 @@ function idioma(l) {
   const link = u => u ? `href="${encodeURI(u)}"` : 'role="link" aria-disabled="true"';
   $$('[data-acoes]').forEach(e => e.innerHTML = `
     <a class="bt seguir" ${link(perfil && 'https://x.com/intent/follow?screen_name=' + perfil)} target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span><b>${t.seguir}</b><span>${t.seguir2}</span></span></a>
-    <a class="bt baixar" ${link(arquivo)} target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg>${t.baixar}</a>${apoio || (pix && t.pix) ? `
+    <a class="bt baixar" ${link(liberado && arquivo)} target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg><span>${liberado ? t.baixar : t.trava}</span></a>${SO_SEGUINDO ? `<p class="livre" role="status">${liberado ? t.livre : ""}</p>` : ""}${apoio || (pix && t.pix) ? `
     <div class="apoios">${pix && t.pix ? `<button type="button" class="bt apoiar" data-pix aria-expanded="false">${coracao}<span>${t.pix}</span></button>` : ""}${apoio ? `<a class="bt apoiar" ${link(apoio)} target="_blank" rel="noopener">${coracao}<span>${t.apoiar}</span></a>` : ""}</div>
     ${pix && t.pix ? `<div class="pix" hidden><label>${t.chave}</label><div><input readonly aria-label="${t.chave}"><button type="button">${t.copiar}</button></div><output></output></div>` : ""}` : ""}`);
+  $$(".seguir").forEach(a => a.onclick = () => {
+    if (liberado) return;
+    // espera o X abrir antes de trocar o botao, para nao cortar o clique
+    setTimeout(() => { liberado = true; try { localStorage.seguiu = "1"; } catch (e) {} idioma(l); }, 1500);
+  });
   $$(".pix").forEach(p => {
     const campo = p.querySelector("input"), abre = p.parentNode.querySelector("[data-pix]"), diz = p.querySelector("output");
     campo.value = pix; campo.onfocus = () => campo.select();
