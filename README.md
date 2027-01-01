@@ -32,6 +32,14 @@ Changes how the 3D match looks: colour filters, sharpness, resolution and pitche
 
 **Now also in English:** the PT/EN button switches the menu language in the game.
 
+## Miraí Comemorações
+
+O primeiro mod de comemorações de jogadores da história do FM: 46 comemorações, com um programa que mostra cada uma em 3D. Cada jogador pode ter até três.
+
+The first player celebrations mod in FM history: 46 celebrations, with a program that shows each one in 3D. Each player can have up to three.
+
+Veja o vídeo e baixe / Watch the video and download: https://brunomirai.github.io/Mirai-FM27/
+
 ## Requisitos / Requirements
 
 Football Manager 27 (Windows) + BepInEx 6 (IL2CPP, Windows x64)
