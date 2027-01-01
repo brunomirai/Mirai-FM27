@@ -63,6 +63,12 @@ h1 em{font-style:normal;color:var(--ciano)}
 .acoes .livre{margin:0;font-size:16px;text-align:center;max-width:none}
 .acoes .livre:empty{display:none}
 .apoios{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 8px;align-self:center;background:#0a1a36e6;border-radius:12px}
+.convite{background:#0a1a36f5;border:1px solid #3a64a5;border-radius:14px;padding:18px 16px 10px;text-align:center}
+.convite b{display:block;font:700 24px/1.15 var(--tit);color:#fff}
+.acoes .convite p{margin:6px auto 8px;max-width:26em;font-size:16px;line-height:1.45;color:#d5e3f7;text-shadow:none}
+.convite .apoios{background:none}
+.convite .apoiar{background:#16305c;border-radius:10px;margin:4px 0;padding:12px 18px}
+.convite .apoiar:hover{background:#1f4380}
 .pix{background:#0a1a36f5;border:1px solid #3a64a5;border-radius:14px;padding:16px;text-shadow:none}
 .pix[hidden]{display:none}
 .pix label{display:block;font-weight:600;margin-bottom:8px}
@@ -173,7 +179,7 @@ const TXT = {
     pagina: 'Miraí Comemorações: mod de comemorações para o FM27',
     titulo: '<em>O primeiro</em> mod de comemorações de jogadores da história do FM',
     sub: 'São 46 comemorações para o Football Manager 27. Você escolhe o jogador, e ele comemora do jeito dele quando faz o gol.',
-    seguir: 'Seguir no X', seguir2: SO_SEGUINDO ? 'para liberar o download e ver as próximas comemorações' : 'para receber as próximas comemorações', baixar: 'Baixar', trava: 'Siga no X para liberar o download', livre: 'Download liberado. Obrigado por seguir!', apoiar: PIX.trim() ? 'Doar pelo Ko-fi' : 'Apoiar o projeto com uma doação', pix: 'Doar com Pix', chave: 'Chave Pix', copiar: 'Copiar', copiado: 'Chave copiada. Agora cole no app do seu banco.', manual: 'Não deu para copiar sozinho. Selecione a chave e copie.',
+    seguir: 'Seguir no X', seguir2: SO_SEGUINDO ? 'para liberar o download e ver as próximas comemorações' : 'para receber as próximas comemorações', baixar: 'Baixar', trava: 'Siga no X para liberar o download', livre: 'Download liberado. Obrigado por seguir!', apoiar: PIX.trim() ? 'Doar pelo Ko-fi' : 'Apoiar o projeto com uma doação', pix: 'Doar com Pix', convite: 'Gostou? Apoie o projeto', convite2: 'O mod é grátis. Se quiser ajudar, qualquer valor apoia as próximas comemorações.', chave: 'Chave Pix', copiar: 'Copiar', copiado: 'Chave copiada. Agora cole no app do seu banco.', manual: 'Não deu para copiar sozinho. Selecione a chave e copie.',
     video: 'Veja no jogo', galeria: 'As 46 comemorações', uso: 'Como usar',
     p1: 'Escolha a comemoração', p1b: 'Veja cada uma em 3D antes de usar.',
     p2: 'Ache o jogador', p2b: 'Procure pelo nome ou pelo ID do FM.',
@@ -187,7 +193,7 @@ const TXT = {
     pagina: 'Miraí Celebrations: player celebrations mod for FM27',
     titulo: '<em>The first</em> player celebrations mod in FM history',
     sub: '46 celebrations for Football Manager 27. Pick a player, and they celebrate in their own style when they score.',
-    seguir: 'Follow on X', seguir2: SO_SEGUINDO ? 'to unlock the download and see the next celebrations' : 'to get the next celebrations', baixar: 'Download', trava: 'Follow on X to unlock the download', livre: 'Download unlocked. Thanks for following!', apoiar: 'Support the project with a donation',
+    seguir: 'Follow on X', seguir2: SO_SEGUINDO ? 'to unlock the download and see the next celebrations' : 'to get the next celebrations', baixar: 'Download', trava: 'Follow on X to unlock the download', livre: 'Download unlocked. Thanks for following!', apoiar: liberado => liberado ? 'Donate on Ko-fi' : 'Support the project with a donation', convite: 'Like it? Support the project', convite2: 'The mod is free. If you want to help, any amount supports the next celebrations.',
     video: 'See it in the game', galeria: 'All 46 celebrations', uso: 'How to use it',
     p1: 'Pick a celebration', p1b: 'See each one in 3D before you use it.',
     p2: 'Find the player', p2b: 'Search by name or FM ID.',
@@ -215,7 +221,7 @@ function idioma(l) {
   $$('[data-acoes]').forEach(e => e.innerHTML = `
     <a class="bt seguir" ${link(perfil && 'https://x.com/intent/follow?screen_name=' + perfil)} target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span><b>${t.seguir}</b><span>${t.seguir2}</span></span></a>
     <a class="bt baixar" ${link(liberado && arquivo)} target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg><span>${liberado ? t.baixar : t.trava}</span></a>${SO_SEGUINDO ? `<p class="livre" role="status">${liberado ? t.livre : ""}</p>` : ""}${apoio || (pix && t.pix) ? `
-    <div class="apoios">${pix && t.pix ? `<button type="button" class="bt apoiar" data-pix aria-expanded="false">${coracao}<span>${t.pix}</span></button>` : ""}${apoio ? `<a class="bt apoiar" ${link(apoio)} target="_blank" rel="noopener">${coracao}<span>${t.apoiar}</span></a>` : ""}</div>
+    ${liberado ? `<div class="convite"><b>${t.convite}</b><p>${t.convite2}</p>` : ""}<div class="apoios">${pix && t.pix ? `<button type="button" class="bt apoiar" data-pix aria-expanded="false">${coracao}<span>${t.pix}</span></button>` : ""}${apoio ? `<a class="bt apoiar" ${link(apoio)} target="_blank" rel="noopener">${coracao}<span>${typeof t.apoiar === "function" ? t.apoiar(liberado) : t.apoiar}</span></a>` : ""}</div>${liberado ? "</div>" : ""}
     ${pix && t.pix ? `<div class="pix" hidden><label>${t.chave}</label><div><input readonly aria-label="${t.chave}"><button type="button">${t.copiar}</button></div><output></output></div>` : ""}` : ""}`);
   $$(".seguir").forEach(a => a.onclick = () => {
     if (liberado) return;
@@ -223,7 +229,7 @@ function idioma(l) {
     setTimeout(() => { liberado = true; try { localStorage.seguiu = "1"; } catch (e) {} idioma(l); }, 1500);
   });
   $$(".pix").forEach(p => {
-    const campo = p.querySelector("input"), abre = p.parentNode.querySelector("[data-pix]"), diz = p.querySelector("output");
+    const campo = p.querySelector("input"), abre = p.closest("[data-acoes]").querySelector("[data-pix]"), diz = p.querySelector("output");
     campo.value = pix; campo.onfocus = () => campo.select();
     abre.onclick = () => { p.hidden = !p.hidden; abre.setAttribute("aria-expanded", !p.hidden); };
     p.querySelector("button").onclick = async () => {
